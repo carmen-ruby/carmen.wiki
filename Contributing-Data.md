@@ -94,6 +94,38 @@ en:
         name: Quthingae
 ```
 
+### To Remove (Disable) a Region or Subregion
+
+Find the file you'd like to change. Let's say it is `iso_data/base/world/ke.yml`:
+```
+---
+- code: '110'
+  type: province
+- code: '200'
+  type: province
+- code: '300'
+  type: province
+- code: '400'
+  type: province
+- code: '500'
+  type: province
+- code: '700'
+  type: province
+- code: '800'
+  type: province
+```
+
+To disable a subregion (region) in this file, we are going to modify the appropriate overlay file `iso_data/overlay/world/ke.yml`. If this overlay file does not exist, create it.
+
+In this example we want to disable the region with `code == 400`. We can do this by setting the `_enabled` value to `false`:
+```
+---
+- code: '400'
+  _enabled: false
+```
+
+
+
 ### Verify Your Changes
 
 Tests are welcome for code changes, but not for changes to the data sets. To test your changes manually, 
